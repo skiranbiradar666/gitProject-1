@@ -1,0 +1,35 @@
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mt-5">
+            <div class="form-group">
+                <label for="todoItem">Todo Item</label>
+                <input type="text" 
+                        #todoItem class="form-control">
+            </div>
+
+            <button class="btn-block" mat-raised-button color="primary">Add Todo</button>            
+        </div>
+
+        <div class="col-md-6">
+            <ul class="list-group mt-5" *ngIf="todoArr.length > 0; else notodo">
+                <li 
+                    *ngFor="let todo of todoArr; trackBy : trackById"
+                     class="list-group-item d-flex justify-content-between">
+                        <strong> {{todo.todoItem}} </strong>
+                    <div>
+                        <button style="margin-right: 10px"  mat-mini-fab color="accent"><mat-icon>edit</mat-icon></button>
+                        <button  mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                    </div>
+                </li>
+            </ul>
+
+            <ng-template #notodo>
+                <p class="alert alert-warning">
+                    NO Todos !!!
+                </p>
+            </ng-template>
+        </div>
+    </div>
+</div>
